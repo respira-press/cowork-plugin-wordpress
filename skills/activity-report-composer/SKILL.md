@@ -1,11 +1,11 @@
 ---
 name: activity-report-composer
-description: "Use when the user asks for a client report, a monthly or activity report, a case study draft, or says 'what did i ship this month'. Turns the site audit log into a written report in one of six framings: agency client report, case study, internal recap, testimonial draft, build-in-public, personal recap."
+description: "Use when the user asks for a client report, an activity report, a case study draft, or says 'what did i ship this month'. Turns the site audit log into a written report in one of six framings: agency client report, case study, internal recap, testimonial draft, build-in-public, personal recap."
 license: MIT
 metadata:
   author: Respira for WordPress
   author_url: https://respira.press
-  version: 1.1.1
+  version: 1.1.2
   mcp-server: respira-wordpress
   category: reporting
 ---
@@ -32,6 +32,8 @@ The six framings:
 4. **Testimonial draft** — first-person, optimized as a customer quote
 5. **Build in public** — public-facing, social-media-shaped, what got done this week
 6. **Personal recap** — for the operator's own records, no marketing varnish
+
+For a short plain-language monthly care email to a maintenance client ("your websites in November"), use the `monthly-client-report` skill instead. It reads updates, backups, security and accessibility as well, and writes the email draft.
 
 ---
 
