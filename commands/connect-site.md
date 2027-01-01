@@ -88,13 +88,15 @@ Call `respira_diagnose_connection` and report what comes back in plain language.
 
 - **It works**: mention the site title, WordPress version, theme and the page builder Respira detected. That helps them trust what Respira knows about their site.
 - **It asks for a username and password before WordPress (HTTP 401 with a Basic challenge)**: the site has a server password in front of it, common on staging sites. Respira's key cannot get past that prompt on its own. Two ways through, both theirs to choose:
-  1. ask whoever set the staging password (often the host) to let addresses starting with `/wp-json/respira/` through without it. This works for every setup, Windows included.
-  2. on a Mac with the file setup, add the staging login to that site in `~/.respira/config.json`, then start a new chat:
+  1. on a Mac with the file setup, add the staging login to that site in `~/.respira/config.json`, then start a new chat:
      ```
      "httpAuth": { "username": "the-staging-user", "password": "the-staging-password" }
      ```
      They edit the file themselves. Never ask them to paste the password here.
-     The same login covers the rendered design check's screenshots (`respira_check_design` with `rendered: true`, plugin 9.3.10 or newer): for that check it passes briefly through the Respira MCP server, the plugin on their site and Respira's renderer, which uses it to open the page, and none of them stores it.
+  2. for every other setup, Windows included: ask whoever set the staging password (often the host) to let their own internet address (IP) in without it, or to switch it off for the whole site while they work.
+
+  Never suggest opening only `/wp-json/respira/`. WordPress lets a request to that path reach other addresses, so it opens more than Respira.
+  The login in the first way also covers the rendered design check's screenshots (`respira_check_design` with `rendered: true`, plugin 9.3.10 or newer): for that check it passes briefly through the Respira MCP server, the plugin on their site and Respira's renderer, which uses it to open the page, and none of them stores it.
 - **Anything else**: translate the error. Common causes are the plugin not activated, a maintenance or coming-soon mode, a firewall, or a site key that was replaced on the dashboard (press **Connect Cowork** again for a fresh one). Do not loop more than three times. If it still fails, point them to word@respira.press with a short summary of what was tried.
 
 ### 6. Offer the next step

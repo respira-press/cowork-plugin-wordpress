@@ -90,7 +90,7 @@ For each site, read these sources. A source that errors or is not available on t
 - `respira_list_updates` shows only what is waiting now, not what was done. Never count it as work done. Use it only to tell the owner in the notes how many updates are still waiting.
 - The log holds changes made through Respira. Updates applied by WordPress automatic updates, the hosting panel or another tool do not appear in it. Say so in the notes.
 
-**Security.** `respira_run_security_audit` with its defaults. Leave `deep_scan` and `probe_uploads_execution` off: the second writes a temporary file. The audit reads and changes nothing. It returns core, plugin and theme checks, indicators, coverage and `known_vulnerabilities` with a status of `ok` or `unavailable` and counts by severity.
+**Security.** `respira_run_security_audit` with its defaults. Leave `deep_scan` off, and do not run `respira_probe_uploads_execution`: it writes a temporary file. The audit reads and changes nothing. It returns core, plugin and theme checks, indicators, coverage and `known_vulnerabilities` with a status of `ok` or `unavailable` and counts by severity.
 
 - Say "checked, nothing found" in the email only when `known_vulnerabilities.status` is `ok`, the coverage is complete and there are no indicators or checksum mismatches.
 - `unavailable` never means clean. Leave the line out and explain in the notes.

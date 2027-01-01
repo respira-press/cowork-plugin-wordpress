@@ -61,7 +61,7 @@ This skill runs it, reads every part of the result, and keeps the report honest:
 
 1. `respira_get_site_context` to confirm the site and its Respira plugin version.
 2. `respira_run_security_audit` with `deep_scan: true`. The deep scan inspects uploads, wp-content/cache and must-use plugin paths for executable files, within strict time, file and result limits. On plugin 9.0 and later it only reads. On older plugins it also writes and deletes one inert probe file in uploads, so ask the owner first there, because file-change monitors may report it.
-3. Leave `probe_uploads_execution` off for now. Phase 3 asks for it.
+3. Do not run `respira_probe_uploads_execution` yet. Phase 3 asks for it.
 
 ### Phase 2: Read the whole result
 
@@ -81,11 +81,11 @@ Build the verdict only from what ran. When coverage is partial, the vulnerabilit
 
 ### Phase 3: The uploads probe, only with consent
 
-`probe_uploads_execution: true` tests whether the web server would run PHP from the uploads folder, which is the difference between a stray file and a working backdoor. It writes one inert PHP file to uploads, requests it and deletes it. Ask first, in words close to these:
+`respira_probe_uploads_execution` tests whether the web server would run PHP from the uploads folder, which is the difference between a stray file and a working backdoor. It writes one inert PHP file to uploads, requests it and deletes it. Ask first, in words close to these:
 
 > One more check is available: whether your server would run a PHP file placed in uploads. It writes a harmless test file for a moment and deletes it. A security plugin or your host may log it as a new PHP file. Run it?
 
-Run it only on a yes, with the same `deep_scan` setting, and report the `uploads-execute-php` indicator if it appears.
+Run it only on a yes, and report the `uploads-execute-php` indicator if it appears. The tool needs plugin 9.4.0 or later. When it is not listed, say this check needs a newer plugin and go on.
 
 ### Phase 4: Plan the fixes
 
