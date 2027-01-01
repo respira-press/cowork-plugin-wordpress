@@ -9,11 +9,11 @@
     {
       "name": "respira",
       "source": {
-        "source": "github",
-        "repo": "respira-press/cowork-plugin-wordpress"
+        "source": "url",
+        "url": "https://github.com/respira-press/cowork-plugin-wordpress.git"
       },
       "description": "Edit WordPress sites with Claude in the site's own page builder: Elementor, Divi, Bricks, Gutenberg and more. Page and post edits are saved as a snapshot first and can be restored, and by default edits to a published page land on a draft you approve.",
-      "version": "1.4.9",
+      "version": "1.4.10",
       "author": {
         "name": "Respira"
       },
